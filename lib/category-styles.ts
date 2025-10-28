@@ -6,9 +6,15 @@ export interface CategoryStyleConfig {
 export function getCategoryButtonClasses(config: CategoryStyleConfig): string {
   const { isSelected } = config;
 
-  return isSelected
+  const base = isSelected
     ? "bg-surface text-primary border-primary"
     : "bg-primary text-surface border-primary";
+
+  const hover = isSelected
+    ? ""
+    : "hover:border-accent";
+
+  return `${base} ${hover} transition-colors`;
 }
 
 export function getCategoryStarClasses(config: CategoryStyleConfig): string {
