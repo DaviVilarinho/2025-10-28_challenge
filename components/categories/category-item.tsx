@@ -39,17 +39,15 @@ export function CategoryItem({ category }: CategoryItemProps) {
 
   return (
     <div
+      onClick={handleCategoryClick}
       className={cn(
-        "inline-flex items-center gap-2 pl-6 pr-4 py-2 rounded-md border-2 transition-all",
+        "inline-flex items-center gap-2 pl-6 pr-4 py-2 rounded-md border-2 transition-all cursor-pointer",
         getCategoryButtonClasses({ isSelected, isFavorite })
       )}
     >
-      <button
-        onClick={handleCategoryClick}
-        className="flex-1 text-left font-medium text-sm cursor-pointer"
-      >
+      <span className="flex-1 text-left font-medium text-sm">
         {category.name}
-      </button>
+      </span>
       <button
         onClick={handleStarClick}
         className="p-1 hover:opacity-70 transition-opacity cursor-pointer"

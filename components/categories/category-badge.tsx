@@ -49,17 +49,15 @@ export function CategoryBadge({ categoryId }: CategoryBadgeProps) {
 
   return (
     <div
+      onClick={handleBadgeClick}
       className={cn(
-        "inline-flex items-center gap-1.5 pl-6 pr-4 py-1.5 rounded-md text-sm font-medium border-2 transition-all",
+        "inline-flex items-center gap-1.5 pl-6 pr-4 py-1.5 rounded-md text-sm font-medium border-2 transition-all cursor-pointer",
         getCategoryButtonClasses({ isSelected, isFavorite })
       )}
     >
-      <button
-        onClick={handleBadgeClick}
-        className="font-medium cursor-pointer"
-      >
+      <span className="font-medium">
         {category.name}
-      </button>
+      </span>
       <button
         onClick={handleStarClick}
         className="p-1 hover:opacity-70 transition-opacity cursor-pointer"
