@@ -43,7 +43,7 @@ export function CategoryList() {
                 <div className="w-2 h-2 rounded-full bg-primary" />
               )}
             </div>
-            <span className="text-foreground text-sm">All categories</span>
+            <span className="text-foreground text-xs">All categories</span>
           </button>
           <button
             onClick={() => handleFilterChange("favorites")}
@@ -54,7 +54,7 @@ export function CategoryList() {
                 <div className="w-2 h-2 rounded-full bg-primary" />
               )}
             </div>
-            <span className="text-foreground text-sm">Favorite categories</span>
+            <span className="text-foreground text-xs">Favorite categories</span>
           </button>
         </div>
       </div>
