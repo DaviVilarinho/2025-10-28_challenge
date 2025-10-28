@@ -44,7 +44,7 @@ export function PostsList() {
       )}
 
       {selectedCategoryId && posts && selectedCategory && (
-        <div className="max-w-4xl mx-auto bg-surface border border-accent mt-8 mb-8 border-r-4">
+        <div className="max-w-4xl mx-auto bg-surface border border-accent mt-8 mb-8">
           <PostsHeader
             count={posts.length}
             categoryName={selectedCategory.name}
