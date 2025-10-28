@@ -23,6 +23,21 @@ export const api = createApi({
       providesTags: (_result, _error, id) => [{ type: "Categories", id }],
     }),
 
+    updateCategory: builder.mutation<
+      CategoryResponse,
+      { id: string; updates: Partial<Category> }
+    >({
+      query: ({ id, updates }) => ({
+        url: `/categories/${id}`,
+        method: "PUT",
+        body: updates,
+      }),
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "Categories", id },
+        "Categories",
+      ],
+    }),
+
     getPostsByCategory: builder.query<PostsResponse, string>({
       query: (categoryId) => `/categories/${categoryId}/posts`,
       providesTags: (_result, _error, categoryId) => [
@@ -35,5 +50,6 @@ export const api = createApi({
 export const {
   useGetCategoriesQuery,
   useGetCategoryQuery,
+  useUpdateCategoryMutation,
   useGetPostsByCategoryQuery,
 } = api;
