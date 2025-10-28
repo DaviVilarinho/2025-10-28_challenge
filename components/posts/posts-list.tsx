@@ -24,7 +24,7 @@ export function PostsList() {
   );
 
   return (
-    <main className="flex-1 bg-surface">
+    <main className="flex-1 bg-surface min-h-screen">
       {!selectedCategoryId && (
         <div className="flex items-center justify-center h-full">
           <p className="text-text-muted text-base">Select a category to view posts</p>
@@ -44,7 +44,7 @@ export function PostsList() {
       )}
 
       {selectedCategoryId && posts && selectedCategory && (
-        <div className="max-w-4xl mx-auto bg-surface min-h-screen border border-accent">
+        <div className="max-w-4xl mx-auto bg-surface border border-accent mt-8 mb-8 border-r-4">
           <PostsHeader
             count={posts.length}
             categoryName={selectedCategory.name}
